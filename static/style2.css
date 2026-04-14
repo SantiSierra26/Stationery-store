@@ -1,0 +1,81 @@
+body {
+    text-align: center;
+    margin: 0;
+    padding: 0;
+    background-image: url('fondo.jpg');
+    background-size: cover;
+    background-repeat: no-repeat;
+    overflow: hidden;
+}
+
+table {
+    margin: 0 auto;
+    border-collapse: collapse;
+    width: 40%;
+    border: 2px solid #ccc;
+    /* Agregado: Borde de la tabla */
+}
+
+thead th {
+    background-color: slategrey;
+    /* Color verde de la universidad */
+    color: #ffffff;
+    padding: 8px;
+    border: 1px solid #ccc;
+    /* Agregado: Borde de las celdas del encabezado */
+}
+
+tbody td {
+    text-align: center;
+    padding: 8px;
+    color: slategrey;
+    border: 1px solid #ccc;
+    /* Agregado: Borde de las celdas del cuerpo de la tabla */
+}
+
+.fixed-top {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 180px;
+    height: 180px;
+}
+
+.form-container {
+    width: 500px;
+    margin: 20px auto;
+    background-color: #ffffff;
+    padding: 20px;
+    border-radius: 5px;
+    box-shadow: 0 0 5px rgba(0, 0, 0, 0.1);
+}
+
+.button-container {
+    margin: 5px;
+    text-align: left;
+    width: 100%;
+    padding: 0 5px;
+    box-sizing: border-box;
+}
+
+form {
+    align-self: auto;
+}
+
+form button[type="submit"] {
+    align-self: center;
+    font-size: 26px;
+}
+
+input,
+select {
+    margin-bottom: 10px;
+}
+
+a img {
+    position: absolute;
+    width: 45px;
+    height: 45px;
+    top: 10px;
+    left: 10px;
+}

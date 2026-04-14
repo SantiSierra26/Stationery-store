@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="es">
+    <script>
+		function facturas() {
+			window.location.href = "factura";
+		}
+        function clientes() {
+			window.location.href = "consultaClientes";
+		}
+	</script>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Ventas - Rosita's Papers</title>
+    <style>
+        body {
+            text-align: center;
+            margin: 0;
+            padding: 0;
+            background-image: url('../static/fondo.jpg');
+            background-size: cover;
+            background-repeat: no-repeat;
+            overflow: hidden;
+            flex-wrap: wrap;
+        }
+        html{
+            zoom: 75%;
+        }
+
+        button {
+            background-color: #4CAF50;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 3px;
+            cursor: pointer;
+            margin-left: 15px;
+            margin-top: 20px;
+        }
+
+        .button-container {
+            position: absolute;
+            left: 141px;
+            top: 1px;
+        }
+
+        h1 {
+            color: #333;
+            text-align: center;
+            margin-top: 60px;
+        }
+
+        .izquierda {
+            position: absolute;
+            width: 10%;
+            top: 150px;
+        }
+
+        .form-container {
+            position: absolute;
+            top: 40px;
+            left: 250px;
+        }
+
+        .form-container:nth-child(2) {
+            top: 100%;
+        }
+
+        .derecha {
+            margin-right: 200px;
+            margin-top: 20px;
+            float: right;
+            left: 10px;
+        }
+
+        .table-container {
+            width: 50%;
+            float: center;
+        }
+
+        .scrollable-table-container {
+            max-height: 130px;
+            overflow-y: auto;
+            margin-top: 20px;
+        }
+
+        .form-container {
+            background-color: #f7f7f7;
+            border: 1px solid #ccc;
+            padding: 30px;
+            margin: 0 auto;
+            width: 140%;
+            float: left;
+            border-radius: 5px;
+            box-shadow: 0px 2px 5px #888888;
+        }
+
+        label {
+
+            display: block;
+            margin-bottom: 5px;
+            color: #555;
+        }
+
+        input[type="text"] {
+
+            width: 50%;
+            padding: 3px;
+            margin-bottom: 10px;
+            border: 1px solid #ccc;
+            border-radius: 3px;
+        }
+
+        input[type="number"] {
+            width: 30%;
+            padding: 3px;
+            border: 1px solid #ccc;
+            border-radius: 3px;
+        }
+
+        input[type="submit"] {
+            background-color: #4CAF50;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 3px;
+            cursor: pointer;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th,
+        td {
+            border: 1px solid #ccc;
+            padding: 8px;
+            text-align: center;
+        }
+
+        th {
+            background-color: #f7f7f7;
+            border: 1px solid #ccc;
+            position: sticky;
+            top: 0;
+            z-index: 1;
+            padding: 8px;
+            text-align: center;
+        }
+
+        .container-pago {
+            margin-top: 30px;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 10px;
+            background-color: #f7f7f7;
+            float: left;
+            width: 350px;
+        }
+
+        .container-pago label {
+            display: block;
+            margin-bottom: 5px;
+            color: #555;
+        }
+
+        .container-pago input[type="text"] {
+            width: 50%;
+            padding: 4px;
+            margin-top: 5px;
+            margin-bottom: 10px;
+            border: 1px solid #ccc;
+            border-radius: 3px;
+            background-color: #fff;
+        }
+
+        .container-pago input[type="submit"] {
+            background-color: #FF5733;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 3px;
+            cursor: pointer;
+            width: 100px;
+        }
+
+        a img {
+            position: absolute;
+            width: 45px;
+            height: 45px;
+            top: 10px;
+            left: 10px;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <a href="volverHome">
+        <img src="{{ url_for('static', filename='regreso.png') }}" alt="Regresar a Home">
+    </a>
+    
+    <h1>Ventas</h1>
+
+    <div class="button-container">
+		<button onclick="facturas()">Detalles facturas</button>
+        <button onclick="clientes()">Crear cliente</button>
+	</div>
+    
+   
+    <div class="derecha">
+        <div class="scrollable-table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Producto</th>
+                        <th>Cantidad</th>
+                        <th>Precio unitario</th>
+                        <th>Subtotal</th>
+                        <th>Precio</th>
+                    </tr>
+                </thead>
+            </table>
+        </div>
+
+        <div class="container-pago">
+            <label for="pago">PAGO:</label>
+            <br>
+            <div class="botones2">
+                <form action="{{ url_for('completar') }}" method="GET">
+
+                    <label for="id_cliente">ID Cliente:
+                        <input id="id_cliente" name="id_cliente" type="number" min="1000" max="10000" step="1" value="1001"
+                            required />
+                    </label>
+                    <br>
+                    <input type="submit" value="Completar" class="boton-rojo">
+                </form>
+            </div>
+            <br>
+            <div class="botones1">
+                <form action="{{ url_for('limpiar') }}" method="GET">
+                    <input type="submit" value="Cancelar" class="boton-rojo"></input>
+                </form>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="izquierda">
+
+        <div class="form-container">
+            <form action="{{ url_for('ventas2') }}" method="GET">
+                <label>Código producto:
+                    <input id="codigo" name="codigo" type="number" min="3001" max="10000" step="1" value="3001" required />
+                </label>
+                <br>
+                <label>Cantidad:
+                    <input id="cantidad" name="cantidad" type="number" min="1" max="10000" step="1" value="1"
+                        required />
+                </label>
+
+                <br>
+                <div class="input-boton">
+                    <input type="submit" value="Añadir">
+                </div>
+            </form>
+        </div>
+
+    </div>
+
+</body>
+
+</html>

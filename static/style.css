@@ -1,0 +1,147 @@
+body {
+    text-align: center;
+    margin: 0;
+    padding: 0;
+    background-image: url('fondo.jpg');
+    background-size: cover;
+    background-position: center;
+    overflow: hidden;
+}
+
+.container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin-top: 50px;
+}
+
+.header {
+    position: absolute;
+    top: 0;
+    left: 0;
+    padding: 10px;
+    z-index: 1;
+}
+
+.header img {
+    width: 130px;
+    height: 130px;
+    margin-top: 5px;
+}
+
+h1 {
+    font-size: 28px;
+    margin-bottom: 5px;
+    margin-top: 10px;
+    color: rgb(0, 0, 0);
+    font-family: 'Aptos ExtraBold', sans-serif;
+}
+
+p,
+label {
+    font-size: 20px;
+    color: rgb(0, 0, 0);
+}
+
+input,
+select {
+    margin-bottom: 10px;
+}
+
+#resultado {
+    width: 200px;
+    height: 100px;
+    background-color: rgba(240, 248, 255, 0.493);
+    border: 1px solid rgb(0, 0, 0);
+    border-radius: 10px;
+    padding: 10px;
+    font-size: 16px;
+    resize: none;
+    overflow-y: hidden;
+    overflow-x: auto;
+    margin-bottom: 30px;
+    margin-top: 20px;
+}
+
+.button-container {
+    margin: 5px;
+    text-align: left;
+    width: 100%;
+    padding: 0 5px;
+    box-sizing: border-box;
+}
+
+.rosita-logo {
+    position: center;
+    bottom: 0;
+    margin-top: 180px;
+    z-index: 2;
+    width: 160px;
+    height: 160px;
+}
+
+.second-logo {
+    position: fixed;
+    bottom: 0;
+    right: 0;
+    margin: 10px;
+    z-index: 2;
+    width: 100px;
+    height: 100px;
+}
+
+.logo-usuario {
+    position: center;
+    margin-bottom: 10px;
+    z-index: 2;
+    width: 40px;
+    height: 40px;
+}
+
+p {
+    font-size: 20px;
+    color: rgb(0, 0, 0);
+    margin-top: 1px;
+}
+
+.form-group {
+    display: flex;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.form-group label {
+    margin-right: 50px;
+    width: 150px;
+    text-align: right;
+    vertical-align: middle;
+}
+
+.form-group input,
+.form-group select {
+    width: 200px;
+    height: 30px;
+    vertical-align: middle;
+}
+
+form {
+    background-color: rgba(255, 255, 255, 0.411);
+    padding: 20px;
+    border: 2px solid black;
+    border-radius: 10px;
+    width: 300px;
+    height: 400px;
+    margin: 0 auto;
+    margin-bottom: 380px;
+}
+
+form button[type="submit"] {
+    align-self: center;
+    font-size: 16px;
+}
+
+form button#consultar {
+    margin-left: 60px;
+}

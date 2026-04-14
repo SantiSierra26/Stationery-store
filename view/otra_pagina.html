@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Actualización Producto</title>
+    <style>
+        body {
+            overflow: hidden;
+            text-align: center;
+            margin: 0;
+            padding: 0;
+            background-image: url('../static/fondo.jpg');
+            background-size: cover;
+            background-position: center;
+            overflow: hidden;
+        }
+
+        .main-container {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-top: 0;
+        }
+
+        .redirect-container {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            z-index: 1;
+        }
+
+        .redirect-button input[type="image"] {
+            width: 50px;
+            height: 50px;
+        }
+
+        .redirect-button:hover {
+            transform: translateY(-5px);
+        }
+
+        .top-right-logo {
+            position: fixed;
+            top: 10px;
+            right: 10px;
+            width: 90px;
+            height: 90px;
+        }
+
+        h1 {
+            font-size: 60px;
+            margin-bottom: 60px;
+            color: rgb(0, 0, 0);
+            font-family: 'Comic Sans', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+        }
+
+        .form-container {
+            position: relative;
+            max-width: 500px;
+            padding: 20px;
+            background-color: #f0f0f0;
+            border: 1px solid #ccc;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .form-inputs {
+            width: 80%;
+            height: 100%;
+            max-height: 400px;
+            max-width: 300px;
+            background: rgba(255, 255, 255, 0.8);
+            padding: 20px;
+            margin: 20px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            border-radius: 8px;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            overflow-y: auto;
+        }
+
+        label {
+            margin-right: 10px;
+            margin-bottom: 10px;
+        }
+
+        select, input {
+            margin-bottom: 10px;
+            width: 100%;
+            padding: 8px;
+            box-sizing: border-box;
+        }
+
+        button {
+            padding: 10px;
+            background: #428bca;
+            color: white;
+            border-radius: 5px;
+            border: none;
+            cursor: pointer;
+        }
+
+        .second-logo {
+            position: fixed;
+            bottom: 0;
+            right: 0;
+            margin: 10px;
+            z-index: 2;
+            width: 130px;
+            height: 130px;
+        }
+
+        .second-logo:hover {
+            filter: brightness(1.2);
+        }
+    </style>
+</head>
+<body>
+    <div class="main-container">
+        <div class="redirect-container">
+            <form action="consulta_producto.html" method="post" class="redirect-button">
+                <input type="image" onclick="window.history.back();" src="../static/regreso.png">
+            </form>
+        </div>
+
+        <!-- Logo en la esquina superior derecha -->
+      <img src="../static/logo-rosita.png" alt="Logo Superior" class="top-right-logo">
+
+        <h2>Actualización producto</h2>
+
+        {% if error %}
+        <div style="color: red; text-align: center; margin-bottom: 20px;">
+            {{ error }}
+        </div>
+        {% endif %}
+
+        <!-- Formulario de actualización de producto con la clase form-inputs -->
+        <div class="form-container form-inputs">
+            <form action="{{ url_for('actualizar_producto') }}" method="POST">
+		<input type="hidden" name="id_producto" value="{{ id_producto }}">               
+		<label for="id_proveedor">id proveedor:</label>
+                <input type="text" id="id_proveedor" name="id_proveedor" value="{{id_proveedor }}">
+                
+                <label for="des_producto">Descripcion:</label>
+                <input type="text" name="des_producto" value="{{des_producto}}">
+                
+                <label for="existencia_producto">Existencia:</label>
+                <input type="text" name="existencia_producto" value="{{existencia_producto}}">
+                
+                <label for="precio_venta_actual">Precio actual:</label>
+                <input type="text" name="precio_venta_actual" value="{{precio_venta_actual}}">
+                
+                <input type="hidden" name="precio_venta_anterior" value="{{precio_venta_anterior}}">
+                
+                <label for="stock_min_producto">minimo en stock:</label>
+                <input type="text" name="stock_min_producto" value="{{stock_min_producto}}">
+                
+                <label for="stock_max_producto">maximo en stock:</label>
+                <input type="text" name="stock_max_producto" value="{{stock_max_producto}}">
+                
+                <label for="iva_producto">IVA:</label>
+                <input type="text" name="iva_producto" value="{{iva_producto}}">
+                
+                <label for="id_categoria_producto">ID categoria:</label>
+                <input type="text" name="id_categoria_producto" value="{{id_categoria_producto}}">
+                
+                <button type="submit">Actualizar Producto</button>
+            </form>
+        </div>
+
+ <img src="../static/LogoEmp.png" alt="Logo 2" class="second-logo">
+    </div>
+</body>
+</html>

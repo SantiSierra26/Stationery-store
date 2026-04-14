@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Consulta Proveedores</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      text-align: center;
+      background-image: url('../static/fondo.jpg');
+      background-size: cover;
+      background-position: center;
+    }
+    .container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      height: 100vh;
+      margin-top: 20px;
+      padding: 0 20px;
+    }
+    .header {
+      position: absolute;
+      top: 0;
+      left: 0;
+      padding: 10px;
+      z-index: 1; 
+      align-items: flex-start;
+    }
+    .header a {
+      display: inline-block;
+    }
+    .header img {
+      width: 80px;
+      height: 80px;
+      margin-top: 0px;
+    }
+    .header img.top-right-logo {
+      position: fixed;
+      top: 10px; 
+      right: 10px; 
+      width: 90px; 
+      height: 90px; 
+    }
+    .redirect-button:hover {
+      transform: scale(1.2); 
+    }
+    h1 {
+      font-size: 35px;
+      margin-bottom: 15px;
+      color: rgb(0, 0, 0);
+      font-family: 'Aptos ExtraBold', sans-serif;
+    }
+    p, label, input, select {
+      font-size: 18px;
+      color: rgb(0, 0, 0);
+      margin-bottom: 10px;
+    }
+    #resultado {
+      width: 150px;
+      height: 10px; 
+      background-color: rgba(240, 248, 255, 0.493);
+      border: 1px solid rgb(0, 0, 0); 
+      border-radius: 8px; 
+      padding: 8px;
+      font-size: 14px;
+      resize: none; 
+      overflow-y: hidden; 
+      overflow-x: auto;
+      margin-bottom: 15px;
+      margin-top: 10px;
+    }
+    .button-container {
+      display: flex;
+      justify-content: center;
+      margin-top: 8px;
+    }
+    .second-logo {
+      position: fixed;
+      bottom: 0;
+      right: 0;
+      margin: 10px;
+      z-index: 2;
+      width: 100px;
+      height: 100px;
+    }
+    .logo:hover {
+      filter: brightness(1.2); 
+    }
+    .form-group {
+      display: flex;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    .form-group label {
+      margin-right: 10px;
+      width: 100px;
+      text-align: right;
+      vertical-align: middle;
+    }
+    .form-group input, .form-group select {
+      width: 150px;
+      height: 25px;
+      vertical-align: middle;
+    }
+    form {
+      background-color: rgba(255, 255, 255, 0.466);
+      padding: 15px;
+      border: 2px solid black;
+      border-radius: 8px; 
+      width: 400px;
+      margin: 0 auto;
+      margin-bottom: 200px;
+    }
+    form button[type="submit"] {
+      margin-right: 5px;
+    }
+    form button#consultar {
+      margin-left: 5px;
+      margin-top: 8px;
+    }
+    .boxes-container {
+      display: flex;
+      justify-content: space-between;
+      width: 100%;
+      margin-top: 80px;
+    }
+    .left-box, .right-box {
+      width: 50%;
+      flex: 1;
+      height: 180px;
+    }
+    .left-box {
+      margin-bottom: 5px; 
+      margin-left: 220px;
+    }
+    .right-box {
+      margin-bottom: 5px; 
+      margin-right: 220px;
+      width: 35%;
+    }
+
+    .alert-success {
+      background-color: #4CAF50;
+      color: white;
+      padding: 15px;
+      margin-bottom: 10px;
+    }
+    .alert-success2 {
+      background-color: #4c5eaf;
+      color: white;
+      padding: 15px;
+      margin-bottom: 10px;
+    }
+
+    .alert-error {
+      background-color: #f44336;
+      color: white;
+      padding: 15px;
+      margin-bottom: 10px;
+    }
+
+    #resultadoConsulta {
+      margin-top: 20px;
+      text-align: center;
+  }
+
+  .result-container {
+      background-color: #f0f0f0;
+      border: 1px solid #ccc;
+      padding: 10px;
+      margin: 10px auto;
+      width: 60%;
+  }
+
+  .alert-error {
+      background-color: #f44336;
+      color: white;
+      padding: 15px;
+      margin-bottom: 10px;
+  }
+
+  </style>
+</head>
+<body>
+  
+  <div class="container">
+    <div class="header">
+        <a href="/volverHome">
+        <div class="redirect-button">
+          <img src="../static/regreso.png" alt="Logo" class="button-image">
+        </div>
+      </a>
+      <img src="../static/logo-rosita.png" alt="Logo Superior" class="top-right-logo">
+    </div>
+
+    <div class="boxes-container">
+      <div class="left-box">
+        <h1>Creación Proveedor</h1>
+        <form id="formularioProveedor" action="/insertar_proveedor" method="post">
+          <p>Diligencie los siguientes campos para agregar un proveedor.</p>
+          <div class="form-group">
+            <label for="nombre">Nombre:</label>
+            <input type="text" id="nombre" name="nombre" maxlength="35" placeholder="Ingresa el nombre" required>
+          </div>
+          <div class="form-group">
+            <label for="telefono">Teléfono:</label>
+            <input type="text" id="telefono" name="telefono" maxlength="10" placeholder="Num. de teléfono" required>
+          </div>
+          <div class="form-group">
+            <label for="direccion">Dirección</label>
+            <input type="text" id="direccion" name="direccion" maxlength="35" placeholder="Dirección del lugar" required>
+          </div>
+          <div class="form-group">
+            <label for="estado">Estado:</label>
+            <select id="estado" name="estado" required>
+              <option value="activo">Activo</option>
+              <option value="inactivo">Inactivo</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="empresa">Nombre de empresa</label>
+            <input type="text" id="empresa" name="empresa" maxlength="40" placeholder="Empresa" required>
+          </div>
+          <div class="button-container">
+            <button type="button" id="crear" onclick="enviarFormulario()">Crear</button>
+        </div>
+        <div id="alert-container"></div>
+        </form>
+
+        <!-- Agregar el proveedor y mostrar los alert messages-->
+        <script>
+          function enviarFormulario() {
+
+            const nombre = document.getElementById('nombre').value;
+            const telefono = document.getElementById('telefono').value;
+            const direccion = document.getElementById('direccion').value;
+            const estado = document.getElementById('estado').value;
+            const empresa = document.getElementById('empresa').value;
+
+
+     
+          if (!nombre || !telefono || !direccion || !estado || !empresa) {
+              const alertContainer = document.getElementById('alert-container');
+              const alertElement = document.createElement('div');
+
+          alertElement.className = 'alert-error';
+          alertElement.innerText = 'Error: Todos los campos deben ser diligenciados';
+
+          // Limpiar campos
+          alertContainer.innerHTML = '';
+          alertContainer.appendChild(alertElement);
+          return;  
+      }
+        fetch('/insertar_proveedor', {
+          method: 'POST',
+          body: new FormData(document.getElementById('formularioProveedor')),
+      })
+      .then(response => response.json())
+      .then(data => {
+      
+          const alertContainer = document.getElementById('alert-container');
+          const alertElement = document.createElement('div');
+          if (data.error) {
+
+              alertElement.className = 'alert-error';
+              alertElement.innerText = 'Error: ' + data.error;
+          } else {
+              alertElement.className = 'alert-success';
+              alertElement.innerText = 'Mensaje: ' + data.message;
+
+          }
+
+          // Limpia el contenedor antes de agregar el nuevo mensaje
+          alertContainer.innerHTML = '';
+          alertContainer.appendChild(alertElement);
+      })
+      .catch(error => {
+          console.error('Error:', error);
+      });
+
+    }
+      </script>
+      </div>
+
+      <div class="right-box">
+        <h1>Consulta Proveedor</h1>
+        <form id="formularioConsulta" action="/consultar_proveedor" method="post">
+          <p>Diligencie los siguientes campos para consultar un proveedor.</p>
+          <div class="form-group">
+            <label for="nombreNuevo">Nombre:</label>
+            <input type="text" id="nombre" name="nombre" maxlength="35" placeholder="Nombre proveedor" required>
+          </div>
+          <div class="form-group">
+            <label for="empresaNuevo">Empresa: </label>
+            <input type="text" id="empresa" name="empresa" maxlength="40" placeholder="Nombre empresa" required>
+          </div>
+          <div class="button-container">
+            <button type="button" onclick="consultarProveedor()">Consultar</button>
+
+          </div>
+          <div id="alert-container2"></div>
+        </form>
+
+        <script>
+          function consultarProveedor() {
+              fetch('/consultar_proveedor', {
+                  method: 'POST',
+                  body: new FormData(document.getElementById('formularioConsulta')),
+              })
+              .then(response => response.json())
+              .then(data => {
+                  const alertContainer = document.getElementById('alert-container2');
+                  const alertElement = document.createElement('div');
+        
+                  if (data.error) {
+                      alertElement.className = 'alert-error';
+                      alertElement.innerText = 'Error: ' + data.error;
+                  } else if(data ==null){
+                      alertElement.className = 'alert-error';
+                      alertElement.innerText = 'Error: ' + data.error;
+                  
+                  } else {
+                      alertElement.className = 'alert-success2';
+                      alertElement.innerText = '' + data.message;
+        
+                      // Muestra el resultado de la consulta en el HTML
+                      if (data.proveedor) {
+                          alertElement.innerText += '\nProveedor: ' + JSON.stringify(data.proveedor);
+                      }
+                  }
+        
+                  // Limpia el contenedor antes de agregar el nuevo mensaje
+                  alertContainer.innerHTML = '';
+                  alertContainer.appendChild(alertElement);
+              })
+              .catch(error => {
+                  console.error('Error:', error);
+                  alertElement.className = 'alert-error';
+                  alertElement.innerText = 'Error: ' + data.error;
+              });
+          }
+        </script>
+        
+      </div>
+    </div>
+
+    <img src="../static/LogoEmp.png" alt="Logo 2" class="second-logo">
+  </div>
+</body>
+</html>

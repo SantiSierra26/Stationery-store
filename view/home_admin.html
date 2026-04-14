@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Menu</title>
+  <style>
+    body {
+      overflow: hidden;
+      text-align: center;
+      margin: 0;
+      padding: 0;
+      background-image: url('../static/fondo.jpg');
+      background-size: cover;
+      background-position: center;
+      overflow: hidden;
+    }
+    html{
+            zoom: 75%;
+        }
+
+    .container {
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      align-items: center;
+      height: 100vh;
+      margin-top: 100px;
+    }
+
+    .header {
+      position: absolute;
+      top: 0;
+      left: 0;
+      padding: 10px;
+      z-index: 1;
+      align-items: flex-start;
+    }
+
+    .header a {
+      display: inline-block;
+    }
+
+    .header img {
+      width: 80px;
+      height: 80px;
+      margin-top: 0px;
+    }
+
+    .header img.top-right-logo {
+      position: fixed;
+      top: 10px;
+      right: 10px;
+      width: 90px;
+      height: 90px;
+    }
+
+    .redirect-button input[type="image"] {
+      width: 50px;
+      height: 50px;
+    }
+
+    .redirect-button:hover {
+      transform: scale(1.2);
+    }
+
+    h1 {
+      font-size: 50px;
+      margin-top: 1px;
+      margin-bottom: 10px;
+      color: rgb(0, 0, 0);
+    }
+
+    .menu-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-top: 10px;
+    }
+
+    .menu {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      background-color: rgba(255, 255, 255, 0.466);
+      border: 2px solid black;
+      border-radius: 10px;
+      overflow: hidden;
+      padding: 20px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+
+    .menu-button {
+      transition: transform 0.3s ease-in-out;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      text-decoration: none;
+    }
+
+    .menu-button:hover {
+      transform: scale(1.2);
+    }
+
+    .menu-button img {
+      width: 100px;
+      height: 100px;
+      margin: 10px;
+    }
+
+    .button-text {
+      font-size: 16px;
+      margin-top: 10px;
+      color: black;
+    }
+
+    .second-logo {
+      position: fixed;
+      bottom: 0;
+      right: 0;
+      margin: 10px;
+      z-index: 2;
+      width: 100px;
+      height: 100px;
+    }
+
+    .logo:hover {
+      filter: brightness(1.2);
+    }
+
+    .menu-item {
+      transition: transform 0.3s ease-in-out;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      text-decoration: none;
+      color: black;
+    }
+
+    .menu-item:hover {
+      transform: scale(1.2);
+    }
+
+    .menu-item img {
+      width: 100px;
+      height: 100px;
+      margin: 10px;
+    }
+
+    .icon {
+      width: 100px;
+      height: 100px;
+    }
+
+    .button-text {
+      font-size: 18px;
+      text-align: center;
+      color: black;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <div class="header">
+
+      <form action="salir" class="redirect-button">
+        <input type="image" src="../static/BotonCerrarCs.png" alt="Cerrar Sesión">
+      </form>
+
+      <img src="../static/logo-rosita.png" alt="Logo Superior" class="top-right-logo">
+    </div>
+
+    <h1>Menú</h1>
+
+    <div class="menu-container">
+      <div class="menu">
+        <a href="ventas1" class="menu-item">
+          <img src="../static/ventas.png" alt="Realizar venta" class="icon" width="100" height="100">
+          <br><span style="font-size: 18px; text-align: center;">Realizar venta</span>
+        </a>
+
+        <a href="consulta_produc" class="menu-item">
+          <img src="../static/Producto.png" alt="Consultar productos" class="icon" width="100" height="100">
+          <br><span style="font-size: 18px; text-align: center;">Consultar productos</span>
+        </a>
+
+        <a href="consultaClientes" class="menu-item">
+          <img src="../static/cliente.png" alt="Consultar clientes" class="icon" width="100" height="100">
+          <br><span style="font-size: 18px; text-align: center;">Consultar clientes</span>
+        </a>
+
+        <a href="reporte" class="menu-item">
+          <img src="../static/infoventas.png" alt="Informe de ventas" class="icon" width="100" height="100">
+          <br><span style="font-size: 18px; text-align: center;">Informe de ventas</span>
+        </a>
+
+        <a href="verProveedor" class="menu-item">
+          <img src="../static/proovedor.png" alt="Proveedores" class="icon" width="100" height="100">
+          <br><span style="font-size: 18px; text-align: center;">Proveedores</span>
+        </a>
+      </div>
+    </div>
+
+    <img src="../static/LogoEmp.png" alt="Logo 2" class="second-logo">
+  </div>
+</body>
+
+</html>

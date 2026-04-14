@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+
+{% block head %}
+<title>Rosita's Papers</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<script>
+    window.history.pushState(null, "", window.location.href);
+    window.onpopstate = function () {
+        window.history.go(1);
+    };
+</script>
+{% endblock %}
+
+{% block body %}
+
+<div class="container">
+
+    <img src="{{ url_for('static', filename='logo-rosita.png') }}" alt="Logo Rosita" class="rosita-logo">
+
+    <form action="{{ url_for('verify') }}" method="POST">
+        <h1>Inicio de sesión</h1>
+        <img src="{{ url_for('static', filename='Usuario.png') }}" alt="icono-usuario" class="logo-usuario">
+
+        <div class="form-group">
+
+            <label for="usuario">Usuario:</label>
+            <input type="text" id="user" name="user" placeholder="Ingrese su usuario" required>
+        </div>
+        <br>
+        <div class="form-group">
+            <label for="contrasena">Contraseña:</label>
+            <input type="password" id="pass" name="pass" placeholder="Ingrese su contraseña" required>
+            <br>
+        </div>
+        <br>
+        <center>
+            <button type="submit">Login</button>
+        </center>
+        <br>
+        <center>
+            {% with messages = get_flashed_messages(with_categories=True) %}
+            {% if messages %}
+            <div class="flash-messages">
+                {% for category, message in messages %}
+                <div class="flash-message {{ category }}">
+                    {{ message }}
+                </div>
+                {% endfor %}
+            </div>
+            {% endif %}
+            {% endwith %}
+        </center>
+    </form>
+
+    <img src="{{ url_for('static', filename='LogoEmp.png') }}" alt="logo CT" class="second-logo">
+</div>
+{% endblock %}

@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <script>
+        function home() {
+            window.location.href = "volverHome";
+        }
+        function volver() {
+            window.location.href = "ventas1";
+        }
+
+
+        function filterTable() {
+            var filterSelect = document.getElementById("filter-select");
+            var input, filter, table, tr, td, i, txtValue, columnIndex;
+            input = document.getElementById("filter");
+            filter = input.value.toLowerCase();
+            table = document.querySelector("table");
+            tr = table.getElementsByTagName("tr");
+            columnIndex = parseInt(filterSelect.value) - 1;
+
+            for (i = 0; i < tr.length; i++) {
+                td = tr[i].getElementsByTagName("td")[columnIndex];
+                if (td) {
+                    txtValue = td.textContent || td.innerText;
+                    // Convertir el contenido de la celda a minúsculas y sin tildes
+                    txtValue = txtValue.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+                    if (txtValue.indexOf(filter) > -1) {
+                        tr[i].style.display = "";
+                    } else {
+                        tr[i].style.display = "none";
+                    }
+                }
+            }
+        }
+
+    </script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detalles de la Factura</title>
+    <style>
+        body {
+            text-align: center;
+            margin: 0;
+            padding: 0;
+            background-image: url('../static/fondo.jpg');
+            background-size: cover;
+            background-repeat: no-repeat;
+            font-family: 'Arial', sans-serif;
+            overflow: hidden;
+        }
+
+        html {
+            zoom: 75%;
+        }
+
+        .table-container {
+            width: 60%;
+            margin: 0 auto;
+            float: center;
+        }
+
+        .scrollable-table-container {
+            max-height: 300px;
+            margin-top: 30px;
+            overflow-y: auto;
+            width: 70%;
+            margin: 0 auto;
+        }
+
+        h1 {
+            color: #333;
+        }
+
+        button {
+            background-color: #4CAF50;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 3px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .button-container {
+            margin-top: 20px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .button-container a {
+            display: inline-block;
+        }
+
+
+        a img {
+            position: absolute;
+            width: 45px;
+            height: 45px;
+            top: 10px;
+            left: 10px;
+        }
+
+
+        table {
+            width: 100%;
+            margin-top: 25%;
+            margin: 30px auto;
+            border-collapse: collapse;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            background-color: #fff;
+        }
+
+        th,
+        td {
+            padding: 10px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        th {
+            background-color: #4CAF50;
+            color: white;
+            position: sticky;
+            top: 0;
+        }
+
+        tr:hover {
+            background-color: #f5f5f5;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="button-container">
+        <a href="ventas1"><img src="{{ url_for('static', filename='regreso.png') }}" alt="Volver a ventas"></a>
+    </div>
+
+    <h1>Detalles de la Factura</h1>
+
+
+    <div class="filter-container">
+        <label for="filter-select">Filtrar por:</label> <select id="filter-select">
+            <option value="1">Producto</option>
+            <option value="2">Factura</option>
+        </select> <input type="text" id="filter" onkeyup="filterTable()" placeholder="Filtro...">
+    </div>
+
+    <div class="scrollable-table-container">
+        <table border="1">
+            <thead>
+                <tr>
+                    <th>Producto</th>
+                    <th>ID Factura</th>
+                    <th>Cantidad Vendida</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for index, row in detalle_factura.iterrows() %}
+                <tr>
+                    <td>{{ row['des_producto'] }}</td>
+                    <td>{{ row['id_factura'] }}</td>
+                    <td>{{ row['cantidad_vendida'] }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</body>
+
+</html>

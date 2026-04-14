@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Consulta de tabla</title>
+  <!DOCTYPE html>
+  <html lang="es">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Consulta de tabla</title>
+
+    <style>
+      .titulo {
+        text-align: center;
+        margin-top: 0;
+        font-size: 50px;
+        color: black;
+        margin-bottom: 50px;
+      }
+
+      .contenedor-tabla {
+        overflow-y: auto;
+        max-height: 250px;
+        max-width: 1100px;
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: auto;
+        background-color: #f8f8f8;
+      }
+
+      th,
+      td {
+        border: 1px solid #ddd;
+        padding: 1px;
+        text-align: left;
+      }
+
+      th {
+        background-color: #f9f9f9;
+      }
+
+      tr:nth-child(odd) {
+        background-color: #FFFFFF;
+      }
+
+      tr:nth-child(even) {
+        background-color: #DCEEFB;
+      }
+
+      form {
+        margin-bottom: 20px;
+      }
+
+      label {
+        margin-right: 10px;
+      }
+
+      select,
+      input,
+      button {
+        margin-bottom: 10px;
+      }
+
+      .back-button {
+        position: absolute;
+        top: 20px;
+        left: 20px;
+        padding: 10px;
+        border: none;
+        background: #428bca;
+        color: white;
+        border-radius: 5px;
+        text-decoration: none;
+        cursor: pointer;
+      }
+
+      body {
+        overflow: hidden;
+        text-align: center;
+        margin: 0;
+        padding: 0;
+        background-image: url('../static/fondo.jpg');
+        background-size: cover;
+        background-position: center;
+        overflow: hidden;
+      }
+
+      .container {
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+        align-items: center;
+        height: 100vh;
+        margin-top: 100px;
+      }
+
+      .header {
+        position: absolute;
+        top: 0;
+        left: 0;
+        padding: 10px;
+        z-index: 1;
+        align-items: flex-start;
+      }
+
+      .header a {
+        display: inline-block;
+      }
+
+      .header img {
+        width: 80px;
+        height: 80px;
+        margin-top: 0px;
+      }
+
+      .header img.top-right-logo {
+        position: fixed;
+        top: 10px;
+        right: 10px;
+        width: 90px;
+        height: 90px;
+      }
+
+      .redirect-button input[type="image"] {
+        width: 50px;
+        height: 50px;
+      }
+
+      .redirect-button:hover {
+        transform: scale(1.2);
+      }
+
+      h1 {
+        font-size: 60px;
+        margin-bottom: 60px;
+        color: rgb(0, 0, 0);
+        font-family: 'Comic Sans', sans-serif;
+        text-transform: uppercase;
+        letter-spacing: 4px;
+      }
+
+      .menu-container {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        margin-top: 50px;
+      }
+
+      .menu {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+        background-color: rgba(255, 255, 255, 0.466);
+        border: 2px solid black;
+        border-radius: 10px;
+        overflow: hidden;
+        padding: 20px;
+        width: 100%;
+        margin: 0 auto;
+      }
+
+
+      .menu-button {
+        transition: transform 0.3s ease-in-out;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        text-decoration: none;
+      }
+
+      .menu-button:hover {
+        transform: scale(1.2);
+      }
+
+      .menu-button img {
+        width: 100px;
+        height: 100px;
+        margin: 10px;
+      }
+
+      .button-text {
+        font-size: 16px;
+        margin-top: 10px;
+        color: black;
+      }
+
+      .second-logo {
+        position: fixed;
+        bottom: 0;
+        right: 0;
+        margin: 10px;
+        z-index: 2;
+        width: 130px;
+        height: 130px;
+      }
+
+      .logo:hover {
+        filter: brightness(1.2);
+      }
+
+      .menu-item {
+        transition: transform 0.3s ease-in-out;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        text-decoration: none;
+        color: black;
+      }
+
+      .menu-item:hover {
+        transform: scale(1.2);
+      }
+
+      .menu-item img {
+        width: 100px;
+        height: 100px;
+        margin: 10px;
+      }
+
+      .icon {
+        width: 100px;
+        height: 100px;
+      }
+
+      .button-text {
+        font-size: 18px;
+        text-align: center;
+        color: black;
+      }
+    </style>
+  </head>
+
+<body>
+  <div class="container">
+    <div class="header">
+      <a href="volverHome">
+        <img src="{{ url_for('static', filename='regreso.png') }}" alt="Regresar a Home">
+    </a>
+
+      <img src="../static/logo-rosita.png" alt="Logo Superior" class="top-right-logo">
+    </div>
+    <div class="titulo">
+      Inventario productos
+    </div>
+    <form action="{{ url_for('buscar_v') }}" method="GET">
+      <label for="filtro">Selecciona un filtro:</label>
+      <select id="filtro" name="filtro">
+        <option value="id_producto">ID Producto</option>
+        <option value="id_proveedor">ID Proveedor</option>
+        <option value="des_producto">Nombre Producto</option>
+        <option value="des_categoria">Nombre Categoria</option>
+      </select>
+      <label for="valor">Ingrese el valor:</label>
+      <input type="text" id="valor" name="valor">
+      <button type="submit">Buscar</button>
+    </form>
+
+    <div class="contenedor-tabla">
+      <table>
+        <tr>
+          <th>ID Producto</th>
+          <th>ID Proveedor</th>
+          <th>Nombre Producto</th>
+          <th>Existencia</th>
+          <th>Precio actual</th>
+          <th>Precio antiguo</th>
+          <th>Stock minimo</th>
+          <th>Stock maximo</th>
+          <th>Iva</th>
+          <th>Categoria</th>
+          <th>Estado</th>
+        </tr>
+
+        {% for row in data %}
+          </td>
+            <td>{{ row['id_producto'] }}</td>
+            <td>{{ row['id_proveedor'] }}</td>
+            <td>{{ row['des_producto'] }}</td>
+            <td>{{ row['existencia_producto'] }}</td>
+            <td>{{ row['precio_venta_actual'] }}</td>
+            <td>{{ row['precio_venta_anterior'] }}</td>
+            <td>{{ row['stock_min_producto'] }}</td>
+            <td>{{ row['stock_max_producto'] }}</td>
+            <td>{{ row['iva_producto'] }}</td>
+            <td>{{ row['des_categoria'] }}</td>
+            <td>{{ row['estado'] }}</td>
+        </tr>
+        {% endfor %}
+
+      </table>
+      <img src="../static/LogoEmp.png" alt="Logo 2" class="second-logo" style="width: 90px; height: 90px;">
+    </div>
+</body>
+
+</html>
